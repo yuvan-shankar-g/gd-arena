@@ -74,6 +74,16 @@ gd-arena/
 | POST | `/api/sessions/:id/turns` | Submit your turn, receive AI replies |
 | POST | `/api/sessions/:id/finish` | End the discussion and generate the evaluation |
 
+## Deploy (public HTTPS link)
+
+The repo ships a `render.yaml` blueprint, so [Render](https://render.com) can host it for free:
+
+1. Push this repo to GitHub.
+2. On Render: **New → Blueprint**, connect the repo, and apply.
+3. Render builds and starts it, then gives you a public HTTPS URL like `https://gd-arena.onrender.com`.
+
+Free instances sleep after inactivity (first request wakes them in ~30s), and the filesystem is ephemeral - accounts/sessions reset when the service restarts. Add a persistent disk or a hosted database if you need durable data.
+
 ## Notes
 
 - Data is stored in `data/db.json` (gitignored). It is a lightweight JSON store suitable for local/practice use - swap in a real database for production.
