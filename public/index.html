@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GD Arena - AI Group Discussion Simulator</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <section class="auth-hero">
+      <div class="brand">
+        <span class="brand-mark">🎤</span>
+        GD Arena
+      </div>
+      <h1>Practice group discussions with <span class="grad">AI participants</span>.</h1>
+      <p class="lead">
+        Debate a topic with AI personas, take turns like a real GD, and get a scored report on
+        communication, leadership, critical thinking and more.
+      </p>
+      <ul class="feature-list">
+        <li><span class="dot">🤖</span> 2-4 AI participants with distinct discussion styles</li>
+        <li><span class="dot">🎙️</span> Speak or type - voice input via Web Speech API</li>
+        <li><span class="dot">📊</span> 8-competency evaluation with radar charts</li>
+        <li><span class="dot">📜</span> Full transcript history of every session</li>
+      </ul>
+    </section>
+
+    <section class="card auth-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login" id="tab-login">Login</button>
+        <button class="tab" data-tab="register" id="tab-register">Register</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input class="input" id="login-password" type="password" placeholder="••••••••" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Login</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input class="input" id="reg-name" type="text" placeholder="Your name" required minlength="2" />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input class="input" id="reg-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input class="input" id="reg-password" type="password" placeholder="At least 6 characters" required minlength="6" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="register-submit">Create account</button>
+      </form>
+
+      <p class="form-note">
+        AI features use Google Gemini. Add your free API key from
+        <a href="https://aistudio.google.com" target="_blank" rel="noreferrer">aistudio.google.com</a>
+        after signing in - the app also works without a key using offline simulation.
+      </p>
+    </section>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    if (API.token) location.href = '/dashboard.html';
+
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const tabs = document.querySelectorAll('.tab');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        const isLogin = tab.dataset.tab === 'login';
+        loginForm.classList.toggle('hidden', !isLogin);
+        registerForm.classList.toggle('hidden', isLogin);
+      });
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit');
+      btn.disabled = true;
+      try {
+        const data = await API.post('/auth/login', {
+          email: document.getElementById('login-email').value,
+          password: document.getElementById('login-password').value,
+        });
+        API.setAuth(data.token, data.user);
+        location.href = '/dashboard.html';
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('register-submit');
+      btn.disabled = true;
+      try {
+        const data = await API.post('/auth/register', {
+          name: document.getElementById('reg-name').value,
+          email: document.getElementById('reg-email').value,
+          password: document.getElementById('reg-password').value,
+        });
+        API.setAuth(data.token, data.user);
+        location.href = '/dashboard.html';
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

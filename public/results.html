@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results - GD Arena</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">🎤</span> GD Arena</a>
+      <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/history.html">History</a>
+      </nav>
+      <div class="spacer"></div>
+      <div class="user-chip" data-user-chip></div>
+      <button class="btn btn-ghost btn-sm" data-logout>Logout</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="content"><div class="loading-row"><span class="spinner"></span> Loading your report…</div></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/results.js"></script>
+</body>
+</html>

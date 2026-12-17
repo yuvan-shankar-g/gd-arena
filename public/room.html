@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discussion Room - GD Arena</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">🎤</span> GD Arena</a>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm" id="voice-toggle" title="Read AI replies aloud">🔇 Voice off</button>
+      <button class="btn btn-danger btn-sm" id="end-btn">End discussion</button>
+    </div>
+  </header>
+
+  <main class="page" style="padding-top:0;">
+    <div class="room-shell">
+      <aside class="room-side">
+        <div class="card" style="padding:16px;">
+          <div class="small muted" style="margin-bottom:8px;">TOPIC</div>
+          <div style="font-weight:700;font-size:0.95rem;line-height:1.4;" id="topic-text">Loading…</div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="small muted" style="margin-bottom:10px;">PARTICIPANTS</div>
+          <div id="participants" style="display:grid;gap:10px;"></div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="small muted" style="margin-bottom:6px;">TIPS</div>
+          <ul class="small muted" style="margin:0;padding-left:18px;line-height:1.8;">
+            <li>State a point, give a reason, add an example.</li>
+            <li>Acknowledge others before disagreeing.</li>
+            <li>End a turn with a question to lead.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="room-main">
+        <div class="room-head">
+          <div style="flex:1;min-width:0">
+            <div class="topic" id="head-topic">Discussion room</div>
+            <div class="sub" id="head-sub">Loading session…</div>
+          </div>
+          <div class="timer" id="timer">--:--</div>
+        </div>
+
+        <div class="transcript" id="transcript"></div>
+
+        <div class="composer">
+          <div class="composer-row">
+            <textarea id="composer-input" placeholder="Type your point… (Enter to send, Shift+Enter for a new line)" rows="1"></textarea>
+            <button class="icon-btn" id="mic-btn" title="Voice input">🎙️</button>
+            <button class="icon-btn send" id="send-btn" title="Send">➤</button>
+          </div>
+          <div class="hint">
+            <span id="speech-status"></span>
+            <span id="turn-status"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/speech.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>

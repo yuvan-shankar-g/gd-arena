@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - GD Arena</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">🎤</span> GD Arena</a>
+      <nav class="nav-links">
+        <a href="/dashboard.html" class="active">Dashboard</a>
+        <a href="/history.html">History</a>
+      </nav>
+      <div class="spacer"></div>
+      <div class="user-chip" data-user-chip></div>
+      <button class="btn btn-ghost btn-sm" data-logout>Logout</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1 id="greeting">Welcome back</h1>
+      <p>Start a new group discussion or review your past performance.</p>
+    </section>
+
+    <div class="stats-grid">
+      <div class="card stat"><div class="value" id="stat-sessions">-</div><div class="label">Discussions completed</div></div>
+      <div class="card stat"><div class="value" id="stat-avg">-</div><div class="label">Average score</div></div>
+      <div class="card stat"><div class="value" id="stat-best">-</div><div class="label">Best score</div></div>
+    </div>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-title">Start a new discussion</div>
+
+        <div class="field">
+          <label for="topic-select">Topic</label>
+          <select class="select" id="topic-select">
+            <option value="">Loading topics…</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="topic-custom">Or write your own topic</label>
+          <input class="input" id="topic-custom" type="text" placeholder="e.g. Should companies monitor employees' productivity tools?" maxlength="180" />
+        </div>
+
+        <div class="row mt-2" style="margin-bottom: 20px;">
+          <button class="btn btn-ghost btn-sm" id="surprise-btn">✨ Surprise me</button>
+          <span class="hint" id="topic-source"></span>
+        </div>
+
+        <div class="field">
+          <label>AI participants (pick 2-4)</label>
+          <div class="persona-grid" id="persona-grid"></div>
+        </div>
+
+        <div class="field">
+          <label for="duration-select">Discussion length</label>
+          <select class="select" id="duration-select">
+            <option value="5">5 minutes</option>
+            <option value="10" selected>10 minutes</option>
+            <option value="15">15 minutes</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="start-btn">Start discussion →</button>
+      </section>
+
+      <div>
+        <section class="card">
+          <div class="card-title">Recent sessions</div>
+          <div id="recent-list"><div class="loading-row"><span class="spinner"></span> Loading…</div></div>
+          <a class="hint" href="/history.html" style="display:inline-block;margin-top:12px;">View all →</a>
+        </section>
+
+        <section class="card">
+          <div class="card-title">Gemini API key</div>
+          <p class="hint" style="margin-bottom:12px;">
+            Optional. Without a key the simulator uses built-in offline responses.
+            Get a free key at <a href="https://aistudio.google.com" target="_blank" rel="noreferrer">aistudio.google.com</a>.
+          </p>
+          <div class="field">
+            <input class="input" id="gemini-key" type="password" placeholder="Paste your API key" autocomplete="off" />
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="save-key-btn">Save key</button>
+            <span class="hint" id="key-status"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

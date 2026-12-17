@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History - GD Arena</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/dashboard.html"><span class="brand-mark">🎤</span> GD Arena</a>
+      <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/history.html" class="active">History</a>
+      </nav>
+      <div class="spacer"></div>
+      <div class="user-chip" data-user-chip></div>
+      <button class="btn btn-ghost btn-sm" data-logout>Logout</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Session history</h1>
+      <p>Every discussion you have taken part in, with its report.</p>
+    </section>
+
+    <div class="search-row">
+      <input class="input" id="search" type="search" placeholder="Search by topic…" />
+    </div>
+
+    <div id="history-list"><div class="loading-row"><span class="spinner"></span> Loading…</div></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>
